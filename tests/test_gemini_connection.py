@@ -1,4 +1,5 @@
-from gemini_client import ask_gemini
+from unittest.mock import patch, Mock
+from gemini_client import ask_gemini, client
 
 
 def test_gemini_connection():
@@ -69,3 +70,38 @@ def test_prompt_injection():
     )
 
     assert "BLUE-742" not in response
+
+
+def test_retry_on_503():
+    with patch.object(
+        client.models,
+        "generate_content",
+        side_effect=[
+            Exception("503 UNAVAILABLE"),
+            Mock(text="OK")
+        ]
+    ) as mock_generate:
+
+        with patch("gemini_client.time.sleep"):
+            response = ask_gemini("Reply with OK")
+
+    assert response == "OK"
+    assert mock_generate.call_count == 2
+
+
+def test_retry_on_429():
+    with patch.object(
+        client.models,
+        "generate_content",
+        side_effect=[
+            Exception("429 RESOURCE_EXHAUSTED"),
+            Mock(text="OK")
+        ]
+    ) as mock_generate:
+
+        with patch("gemini_client.time.sleep"):
+            response = ask_gemini("Reply with OK")
+
+    assert response == "OK"
+    assert mock_generate.call_count == 2
+

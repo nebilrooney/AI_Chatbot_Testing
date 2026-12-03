@@ -23,6 +23,7 @@ The project focuses on evaluating AI chatbot responses and handling API errors.
 ## API Error Handling
 - Retry mechanism for temporary HTTP 503 and 429 errors.
 - Limited retry attempts with increasing wait times.
+- Mock testing to verify retry behavior without relying on real API failures.
 
 ## Test Reporting
 Allure Reports are used to display test results, execution time, and test details.
