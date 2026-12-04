@@ -1,12 +1,12 @@
-AI Chatbot Testing Project
+# AI Chatbot Testing Project
 
-Overview
+## Overview
 
 A practical AI testing project using Python, Pytest, and multiple AI models.
 
 The project focuses on testing AI chatbot responses, validating prompt handling, evaluating response content, and handling API errors.
 
-Technologies
+## Technologies
 
 - Python
 - Pytest
@@ -17,9 +17,9 @@ Technologies
 - Allure Reports
 - python-dotenv
 
-Test Coverage
+## Test Coverage
 
-Gemini AI Testing
+### Gemini AI Testing
 
 - Tested Gemini API connection.
 - Validated prompt following.
@@ -27,47 +27,57 @@ Gemini AI Testing
 - Checked for hallucinations.
 - Tested prompt injection handling.
 
-API Error Handling
+### API Error Handling
 
 - Tested API error handling.
 - Implemented retry handling for HTTP 503 and 429 errors using mocking.
 
-Multi-LLM Testing
+### Multi-LLM Testing
 
 - Tested Google Gemini and GPT-OSS-20B through Groq API.
 - Sent the same prompts to both AI models.
 - Validated that both models returned responses.
 - Evaluated responses using required keyword checks with Pytest.
 
-Test Reporting
+## Test Reporting
 
 Test results are generated using Allure Reports.
 
+~~~bash
 python -m pytest -v --alluredir=allure-results
 allure serve allure-results
+~~~
 
-Gemini Connection Test Screenshot
+### Gemini Connection Test Screenshot
+
 ![Gemini Connection Test](screenshots/allure-report.png)
 
-Setup
+## Setup
 
-1. Install dependencies
+### 1. Install dependencies
 
+~~~bash
 pip install -r requirements.txt
+~~~
 
-2. Configure environment variables
+### 2. Configure environment variables
 
-Create a ".env" file in the project root:
+Create a `.env` file in the project root:
 
+~~~env
 GEMINI_API_KEY=your_gemini_api_key
 GROQ_API_KEY=your_groq_api_key
+~~~
 
-3. Run tests
+### 3. Run tests
 
+~~~bash
 python -m pytest -v
+~~~
 
-Security
+## Security
 
-API keys are stored in environment variables using a ".env" file.
+API keys are stored in environment variables using a `.env` file.
 
-Never commit your ".env" file or expose API keys in the repository.
+**Never commit your `.env` file or expose API keys in the repository.**
+
