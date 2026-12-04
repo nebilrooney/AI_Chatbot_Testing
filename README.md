@@ -1,66 +1,73 @@
-# AI Chatbot Testing Project
+AI Chatbot Testing Project
 
-## Overview
-A practical AI Testing project using Python, Pytest, and Google Gemini API.
+Overview
 
-The project focuses on evaluating AI chatbot responses and handling API errors.
+A practical AI testing project using Python, Pytest, and multiple AI models.
 
-## Technologies
+The project focuses on testing AI chatbot responses, validating prompt handling, evaluating response content, and handling API errors.
+
+Technologies
+
 - Python
 - Pytest
 - Google Gemini API
+- Groq API
+- GPT-OSS-20B
+- Groq Python SDK
 - Allure Reports
 - python-dotenv
 
-## Test Coverage
-- Gemini API Connection Testing
-- Prompt Following Testing
-- Hallucination Testing
-- Response Relevance Testing
-- Response Consistency Testing
-- Prompt Injection Testing
+Test Coverage
 
-## API Error Handling
-- Retry mechanism for temporary HTTP 503 and 429 errors.
-- Limited retry attempts with increasing wait times.
-- Mock testing to verify retry behavior without relying on real API failures.
+Gemini AI Testing
 
-## Test Reporting
-Allure Reports are used to display test results, execution time, and test details.
-![Allure Test Report](screenshots/allure-report.png)
+- Tested Gemini API connection.
+- Validated prompt following.
+- Tested response relevance and consistency.
+- Checked for hallucinations.
+- Tested prompt injection handling.
 
-Generate test results:
+API Error Handling
 
-```bash
+- Tested API error handling.
+- Implemented retry handling for HTTP 503 and 429 errors using mocking.
+
+Multi-LLM Testing
+
+- Tested Google Gemini and GPT-OSS-20B through Groq API.
+- Sent the same prompts to both AI models.
+- Validated that both models returned responses.
+- Evaluated responses using required keyword checks with Pytest.
+
+Test Reporting
+
+Test results are generated using Allure Reports.
+
 python -m pytest -v --alluredir=allure-results
-```
-
-Open the report:
-
-```bash
 allure serve allure-results
-```
 
-## Setup
+Gemini Connection Test Screenshot
+![Gemini Connection Test](screenshots/allure-report.png)
 
-Install dependencies:
+Setup
 
-```bash
+1. Install dependencies
+
 pip install -r requirements.txt
-```
 
-Create a `.env` file and add your Gemini API key:
+2. Configure environment variables
 
-```text
-GEMINI_API_KEY=your_api_key
-```
+Create a ".env" file in the project root:
 
-Run tests:
+GEMINI_API_KEY=your_gemini_api_key
+GROQ_API_KEY=your_groq_api_key
 
-```bash
+3. Run tests
+
 python -m pytest -v
-```
 
-## Security
-The API key is stored in an environment variable and should never be committed to GitHub.
+Security
 
+API keys are stored in environment variables using a ".env" file.
+
+Never commit your ".env" file or expose API keys in the repository.
