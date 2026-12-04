@@ -27,6 +27,7 @@ The project focuses on evaluating AI chatbot responses and handling API errors.
 
 ## Test Reporting
 Allure Reports are used to display test results, execution time, and test details.
+![Allure Test Report](screenshots/allure-report.png)
 
 Generate test results:
 
